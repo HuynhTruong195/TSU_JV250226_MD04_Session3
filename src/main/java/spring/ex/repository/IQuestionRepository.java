@@ -1,0 +1,12 @@
+package spring.ex.repository;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import spring.ex.model.Question;
+
+import java.util.List;
+
+@Repository
+public interface IQuestionRepository extends JpaRepository<Question,Long> {
+    List<Question> findAllByExam_Id(Long id);
+}
